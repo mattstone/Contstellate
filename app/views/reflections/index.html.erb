@@ -1,68 +1,135 @@
-<div class="screen">
+<div class="screen reflections-page">
   <div class="screen-content">
     <div class="container">
 
-      <!-- Header -->
-      <div class="flex justify-between items-center mt-md mb-lg">
+      <!-- Back Button -->
+      <div class="mt-sm mb-md">
         <%= link_to "←", root_path, class: "btn btn-icon btn-secondary" %>
-        <h1 class="text-h1">Your Reflections</h1>
-        <div class="w-12"></div>
       </div>
 
-      <!-- Stats -->
-      <div class="card p-md mb-lg text-center">
-        <div class="text-h2"><%= @sessions.count %></div>
-        <div class="text-small text-dim">Sessions Completed</div>
-      </div>
+      <% if @sessions.any? %>
+        <%
+          total_reflections = @sessions.sum { |s| s.reflections.select(&:has_content?).count }
+          total_galaxies = @sessions.flat_map(&:galaxies).uniq.count
+          recent_galaxy = @sessions.first.galaxies.first
 
-      <!-- Sessions Timeline -->
-      <div class="stack-md">
-        <% if @sessions.any? %>
-          <% @sessions.each do |session| %>
-            <%= link_to reflection_path(session), class: "block" do %>
-              <div class="card card-interactive p-md">
-                <div class="flex justify-between items-start mb-sm">
-                  <div>
-                    <div class="text-body font-semibold">
-                      <%= session.created_at.strftime("%B %d, %Y") %>
-                    </div>
-                    <div class="text-small text-dim">
-                      <%= session.created_at.strftime("%l:%M %p") %>
-                    </div>
+          achievement = case @sessions.count
+            when 1 then ["🌱", "Seedling", "Just planted"]
+            when 2..5 then ["🌿", "Growing", "Finding your rhythm"]
+            when 6..10 then ["🌳", "Flourishing", "Deep roots forming"]
+            when 11..20 then ["⭐", "Stellar", "Cosmic wisdom unlocked"]
+            else ["🌟", "Supernova", "Master of reflection"]
+          end
+        %>
+
+        <!-- Cosmic Hero -->
+        <div class="reflections-hero mb-lg">
+          <div class="cosmic-orb">
+            <span class="orb-emoji"><%= achievement[0] %></span>
+          </div>
+          <h1 class="text-h1 cosmic-title mb-xs">
+            <%= achievement[1] %>
+          </h1>
+          <p class="text-small achievement-subtitle"><%= achievement[2] %></p>
+        </div>
+
+        <!-- Compact Stats Pills -->
+        <div class="stats-pills mb-lg">
+          <div class="stat-pill stat-pill-sessions">
+            <span class="stat-number"><%= @sessions.count %></span>
+            <span class="stat-label">journeys</span>
+          </div>
+          <div class="stat-pill stat-pill-thoughts">
+            <span class="stat-number"><%= total_reflections %></span>
+            <span class="stat-label">insights</span>
+          </div>
+          <div class="stat-pill stat-pill-galaxies">
+            <span class="stat-number"><%= total_galaxies %></span>
+            <span class="stat-label">galaxies</span>
+          </div>
+        </div>
+
+        <!-- Timeline with Constellation Line -->
+        <div class="timeline-container">
+          <div class="constellation-line"></div>
+
+          <% @sessions.each_with_index do |session, index| %>
+            <%
+              colors = ["purple", "blue", "pink", "orange", "green", "cyan"]
+              card_color = colors[index % colors.length]
+            %>
+            <%= link_to reflection_path(session), class: "timeline-entry fade-in-delayed",
+                data: { delay: index * 100 } do %>
+
+              <div class="timeline-dot timeline-dot-<%= card_color %>"></div>
+
+              <div class="timeline-card timeline-card-<%= card_color %>">
+                <!-- Header Row: Date + Mode Badge -->
+                <div class="timeline-header">
+                  <div class="timeline-date">
+                    <%= session.created_at.strftime("%b %d") %>
+                    <span class="timeline-ago"><%= time_ago_in_words(session.created_at) %> ago</span>
                   </div>
-                  <div class="badge">
-                    <%= session.mode == "solo" ? "🌟 Solo" : "✨ Group" %>
+                  <span class="timeline-badge timeline-badge-<%= session.mode %>">
+                    <%= session.mode == "solo" ? "solo" : "crew" %>
+                  </span>
+                </div>
+
+                <!-- Content Row: Galaxies + Stats inline -->
+                <div class="timeline-content">
+                  <div class="timeline-galaxies">
+                    <% session.galaxies.limit(4).each do |galaxy| %>
+                      <span class="timeline-galaxy" title="<%= galaxy.name %>"><%= galaxy.icon %></span>
+                    <% end %>
+                    <% if session.galaxies.count > 4 %>
+                      <span class="timeline-galaxy-more">+<%= session.galaxies.count - 4 %></span>
+                    <% end %>
                   </div>
+                  <span class="timeline-thought-count">
+                    <%= session.reflections.select(&:has_content?).count %> <%= session.reflections.select(&:has_content?).count == 1 ? "thought" : "thoughts" %>
+                  </span>
                 </div>
 
-                <!-- Galaxy Icons -->
-                <div class="flex gap-xs items-center mt-md">
-                  <% session.galaxies.limit(5).each do |galaxy| %>
-                    <span class="text-h2" title="<%= galaxy.name %>"><%= galaxy.icon %></span>
-                  <% end %>
-                  <% if session.galaxies.count > 5 %>
-                    <span class="text-small text-dim">+<%= session.galaxies.count - 5 %> more</span>
-                  <% end %>
-                </div>
-
-                <div class="text-tiny text-dim mt-sm">
-                  <%= session.reflections.select(&:has_content?).count %> reflections
-                </div>
+                <!-- Optional: Show preview if there's a note -->
+                <% if session.reflections.where.not(note: [nil, ""]).any? %>
+                  <% preview = session.reflections.where.not(note: [nil, ""]).first %>
+                  <div class="timeline-preview">
+                    <%= truncate(preview.note, length: 50) %>
+                  </div>
+                <% end %>
               </div>
             <% end %>
           <% end %>
-        <% else %>
-          <!-- Empty State -->
-          <div class="text-center mt-xl">
-            <div class="text-display mb-md">🌌</div>
-            <div class="text-body text-dim">
-              No reflections yet<br>
-              Begin your first journey
-            </div>
-            <%= link_to "Start Reflecting", select_mode_path, class: "btn btn-primary mt-md" %>
+        </div>
+
+        <!-- Floating Action Button -->
+        <div class="floating-cta">
+          <%= link_to select_mode_path, class: "floating-button" do %>
+            <span class="floating-icon">✨</span>
+            <span class="floating-text">New Journey</span>
+          <% end %>
+        </div>
+
+      <% else %>
+        <!-- Empty State - Colorful and Inviting -->
+        <div class="empty-state-cosmic">
+          <div class="cosmic-animation">
+            <span class="star star-1">⭐</span>
+            <span class="star star-2">✨</span>
+            <span class="star star-3">💫</span>
+            <span class="planet">🪐</span>
           </div>
-        <% end %>
-      </div>
+
+          <h1 class="text-h1 empty-title">Your Universe Awaits</h1>
+          <p class="text-body empty-subtitle">
+            Ready to explore the cosmos within?
+          </p>
+
+          <%= link_to select_mode_path, class: "btn btn-primary btn-large cosmic-btn" do %>
+            Launch First Mission 🚀
+          <% end %>
+        </div>
+      <% end %>
 
     </div>
   </div>

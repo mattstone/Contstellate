@@ -943,3 +943,1074 @@ h1, h2, h3, h4, h5, h6 {
     font-size: var(--text-h2);
   }
 }
+
+/* ========================================
+   SPACE ANIMATIONS FOR HOME PAGE
+   ======================================== */
+
+.space-scene {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at top right, rgba(138, 43, 226, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom left, rgba(30, 144, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at center, rgba(255, 20, 147, 0.05) 0%, transparent 70%),
+    linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 50%, #0f0f1e 100%);
+  background-attachment: fixed;
+}
+
+.space-elements {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Stars */
+.star {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.8);
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.star-1 {
+  top: 10%;
+  left: 15%;
+  font-size: 16px;
+  animation-delay: 0s;
+}
+
+.star-2 {
+  top: 20%;
+  right: 20%;
+  font-size: 20px;
+  animation-delay: 0.5s;
+}
+
+.star-3 {
+  bottom: 30%;
+  left: 10%;
+  font-size: 14px;
+  animation-delay: 1s;
+}
+
+.star-4 {
+  top: 40%;
+  right: 15%;
+  font-size: 18px;
+  animation-delay: 1.5s;
+}
+
+.star-5 {
+  bottom: 20%;
+  right: 25%;
+  font-size: 16px;
+  animation-delay: 2s;
+}
+
+.star-6 {
+  top: 60%;
+  left: 20%;
+  font-size: 14px;
+  animation-delay: 2.5s;
+}
+
+.star-7 {
+  bottom: 40%;
+  right: 40%;
+  font-size: 20px;
+  animation-delay: 0.3s;
+}
+
+.star-8 {
+  top: 5%;
+  left: 50%;
+  font-size: 16px;
+  animation-delay: 1.2s;
+}
+
+/* Rocket */
+.rocket {
+  position: absolute;
+  font-size: 40px;
+  bottom: 20%;
+  left: -100px;
+  transform: rotate(45deg);
+  animation: rocket-fly 60s linear infinite; /* Very slow for performance */
+  z-index: 3;
+}
+
+/* Astronaut */
+.astronaut {
+  position: absolute;
+  font-size: 35px;
+  top: 30%;
+  right: -100px;
+  animation: astronaut-float 90s ease-in-out infinite; /* Very slow for performance */
+  z-index: 2;
+}
+
+/* Planets */
+.planet {
+  position: absolute;
+  opacity: 0.7;
+}
+
+.planet-1 {
+  font-size: 30px;
+  top: 15%;
+  left: 80%;
+  animation: planet-rotate 120s linear infinite; /* Very slow */
+}
+
+.planet-2 {
+  font-size: 25px;
+  bottom: 25%;
+  left: 5%;
+  animation: planet-drift 100s ease-in-out infinite; /* Very slow */
+}
+
+/* Shooting Star */
+.shooting-star {
+  position: absolute;
+  font-size: 20px;
+  top: -50px;
+  right: -50px;
+  opacity: 0;
+  animation: shooting-star-fall 30s ease-out infinite; /* Much slower */
+}
+
+/* Animations */
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes rocket-fly {
+  0% {
+    left: -100px;
+    bottom: 20%;
+  }
+  50% {
+    bottom: 60%;
+  }
+  100% {
+    left: calc(100% + 100px);
+    bottom: 70%;
+  }
+}
+
+@keyframes astronaut-float {
+  0% {
+    right: -100px;
+    top: 30%;
+    transform: rotate(0deg);
+  }
+  25% {
+    right: 30%;
+    top: 20%;
+    transform: rotate(10deg);
+  }
+  50% {
+    right: 50%;
+    top: 40%;
+    transform: rotate(-5deg);
+  }
+  75% {
+    right: 70%;
+    top: 25%;
+    transform: rotate(5deg);
+  }
+  100% {
+    right: calc(100% + 100px);
+    top: 35%;
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes planet-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes planet-drift {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.1);
+  }
+}
+
+@keyframes shooting-star-fall {
+  0% {
+    top: -50px;
+    right: 20%;
+    opacity: 0;
+    transform: translateX(0) translateY(0) rotate(45deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: 110%;
+    right: 60%;
+    opacity: 0;
+    transform: translateX(-400px) translateY(400px) rotate(45deg);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .rocket {
+    font-size: 30px;
+  }
+
+  .astronaut {
+    font-size: 28px;
+  }
+
+  .planet-1 {
+    font-size: 20px;
+    top: 8%;
+    left: 85%;
+  }
+
+  .planet-2 {
+    font-size: 18px;
+    bottom: 15%;
+    left: 3%;
+  }
+
+  /* Reduce animation intensity on mobile for performance */
+  .star {
+    animation-duration: 4s;
+  }
+
+  /* Hide some decorative elements on small screens to avoid overlap */
+  @media (max-width: 400px) {
+    .planet-1,
+    .planet-2 {
+      opacity: 0.3;
+    }
+  }
+
+  .rocket {
+    animation-duration: 20s;
+  }
+
+  .astronaut {
+    display: none; /* Hide on mobile for better performance */
+  }
+}
+
+/* Ensure content is above animations */
+.space-scene .screen-content {
+  position: relative;
+  z-index: 10;
+}
+
+/* Interactive star animations */
+@keyframes star-burst {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.5) rotate(180deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(0.5) rotate(360deg) translateY(-100px);
+    opacity: 0;
+  }
+}
+
+.shooting-star-click {
+  animation: star-burst 1s ease-out forwards;
+}
+
+.shooting-star-random {
+  animation: shooting-star-fall 6s ease-out forwards;
+}
+
+/* Add subtle glow effect to all space elements */
+.rocket, .astronaut, .planet {
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+}
+
+/* Add cursor hint for interactivity */
+.space-scene {
+  cursor: crosshair;
+}
+
+.space-scene a,
+.space-scene button {
+  cursor: pointer;
+}
+
+/* Confetti Animation */
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.confetti-piece {
+  animation: confetti-fall 3s ease-out forwards;
+}
+
+/* ========================================
+   UNIVERSAL STARFIELD FOR ALL PAGES
+   ======================================== */
+
+.starfield-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Give body a dark background for inner pages */
+body {
+  background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 50%, #0f0f1e 100%);
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Ensure all content is above starfield */
+body > *:not(.starfield-container) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Universal star styles - Static for performance */
+.starfield-star {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.6);
+  user-select: none;
+  /* No animation - static stars for best performance */
+}
+
+.starfield-star-small {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Star positions distributed across viewport */
+.starfield-star-1 {
+  top: 5%;
+  left: 10%;
+  font-size: 14px;
+  animation-delay: 0s;
+}
+
+.starfield-star-2 {
+  top: 15%;
+  right: 15%;
+  font-size: 16px;
+  animation-delay: 0.3s;
+}
+
+.starfield-star-3 {
+  top: 25%;
+  left: 25%;
+  font-size: 12px;
+  animation-delay: 0.6s;
+}
+
+.starfield-star-4 {
+  top: 35%;
+  right: 30%;
+  font-size: 15px;
+  animation-delay: 0.9s;
+}
+
+.starfield-star-5 {
+  top: 45%;
+  left: 40%;
+  font-size: 14px;
+  animation-delay: 1.2s;
+}
+
+.starfield-star-6 {
+  top: 55%;
+  right: 20%;
+  font-size: 13px;
+  animation-delay: 1.5s;
+}
+
+.starfield-star-7 {
+  top: 65%;
+  left: 15%;
+  font-size: 16px;
+  animation-delay: 1.8s;
+}
+
+.starfield-star-8 {
+  top: 75%;
+  right: 35%;
+  font-size: 12px;
+  animation-delay: 2.1s;
+}
+
+.starfield-star-9 {
+  top: 85%;
+  left: 50%;
+  font-size: 14px;
+  animation-delay: 2.4s;
+}
+
+.starfield-star-10 {
+  top: 10%;
+  left: 60%;
+  font-size: 15px;
+  animation-delay: 2.7s;
+}
+
+.starfield-star-11 {
+  top: 30%;
+  right: 10%;
+  font-size: 13px;
+  animation-delay: 3s;
+}
+
+.starfield-star-12 {
+  top: 50%;
+  left: 5%;
+  font-size: 14px;
+  animation-delay: 3.3s;
+}
+
+.starfield-star-13 {
+  top: 70%;
+  right: 45%;
+  font-size: 16px;
+  animation-delay: 3.6s;
+}
+
+.starfield-star-14 {
+  top: 90%;
+  left: 30%;
+  font-size: 12px;
+  animation-delay: 3.9s;
+}
+
+.starfield-star-15 {
+  top: 20%;
+  right: 50%;
+  font-size: 15px;
+  animation-delay: 0.5s;
+}
+
+/* Small background stars */
+.starfield-star-16 {
+  top: 8%;
+  left: 35%;
+  animation-delay: 1s;
+}
+
+.starfield-star-17 {
+  top: 42%;
+  right: 8%;
+  animation-delay: 1.7s;
+}
+
+.starfield-star-18 {
+  top: 68%;
+  left: 70%;
+  animation-delay: 2.3s;
+}
+
+.starfield-star-19 {
+  top: 88%;
+  right: 60%;
+  animation-delay: 2.9s;
+}
+
+.starfield-star-20 {
+  top: 38%;
+  left: 80%;
+  animation-delay: 3.5s;
+}
+
+/* Starfield twinkling animation - Optimized for performance */
+@keyframes starfield-twinkle {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .starfield-star {
+    animation-duration: 5s;
+  }
+
+  /* Hide some stars on mobile for performance */
+  .starfield-star-16,
+  .starfield-star-17,
+  .starfield-star-18,
+  .starfield-star-19,
+  .starfield-star-20 {
+    display: none;
+  }
+}
+
+/* ========================================
+   TURBO DRIVE SPA TRANSITIONS
+   ======================================== */
+
+/* Turbo progress bar */
+.turbo-progress-bar {
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+}
+
+/* Page transition - fade effect */
+.screen {
+  animation: turbo-page-enter var(--timing-medium) ease-out;
+}
+
+@keyframes turbo-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Prevent flash of unstyled content during navigation */
+html.turbo-loading body {
+  opacity: 0.8;
+  transition: opacity var(--timing-micro) ease;
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Ensure body fills viewport for SPA feel */
+html, body {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+/* Keep starfield fixed during navigation */
+.starfield-container {
+  position: fixed;
+  will-change: auto;
+}
+
+/* ========================================
+   COMPONENT-SPECIFIC UTILITIES
+   ======================================== */
+
+/* Oblique strategy card */
+.oblique-card {
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Border top utility with theme color */
+.border-top {
+  border-top: 1px solid var(--color-border, rgba(224, 231, 255, 0.2));
+}
+
+/* Minimum width utilities */
+.min-w-2rem {
+  min-width: 2rem;
+}
+
+/* Pre-wrap text for preserving whitespace */
+.whitespace-pre-wrap {
+  white-space: pre-wrap;
+}
+
+/* Flex wrap utility */
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+/* Color border variable */
+:root {
+  --color-border: rgba(224, 231, 255, 0.2);
+}
+
+/* Padding top utility */
+.pt-md {
+  padding-top: var(--space-md);
+}
+
+/* ========================================
+   REFLECTIONS PAGE - COSMIC REDESIGN
+   ======================================== */
+
+/* Page background enhancement */
+.reflections-page {
+  background: linear-gradient(135deg,
+    rgba(102, 126, 234, 0.05) 0%,
+    rgba(236, 72, 153, 0.05) 50%,
+    rgba(139, 92, 246, 0.05) 100%);
+}
+
+/* Cosmic Hero Section */
+.reflections-hero {
+  text-align: center;
+  position: relative;
+}
+
+.cosmic-orb {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto var(--space-md);
+  background: linear-gradient(135deg, #667EEA 0%, #EC4899 50%, #8B5CF6 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: float 3s ease-in-out infinite;
+  box-shadow:
+    0 0 30px rgba(102, 126, 234, 0.4),
+    0 0 60px rgba(236, 72, 153, 0.2);
+}
+
+.orb-emoji {
+  font-size: 36px;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.cosmic-title {
+  background: linear-gradient(135deg, #E0E7FF 0%, #EC4899 50%, #8B5CF6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: var(--font-bold);
+}
+
+.achievement-subtitle {
+  color: var(--accent-primary);
+  opacity: 0.8;
+}
+
+/* Compact Stats Pills */
+.stats-pills {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-small);
+  transition: all var(--timing-small) ease;
+}
+
+.stat-pill-sessions {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(59, 130, 246, 0.1));
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  color: #60A5FA;
+}
+
+.stat-pill-thoughts {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(236, 72, 153, 0.1));
+  border: 1px solid rgba(236, 72, 153, 0.4);
+  color: #F472B6;
+}
+
+.stat-pill-galaxies {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(139, 92, 246, 0.1));
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  color: #A78BFA;
+}
+
+.stat-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.stat-number {
+  font-weight: var(--font-bold);
+  font-size: var(--text-body);
+}
+
+.stat-label {
+  opacity: 0.9;
+}
+
+/* Timeline Container */
+.timeline-container {
+  position: relative;
+  padding-left: 40px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Constellation Line */
+.constellation-line {
+  position: absolute;
+  left: 15px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg,
+    var(--accent-primary) 0%,
+    #EC4899 33%,
+    #8B5CF6 66%,
+    var(--accent-secondary) 100%);
+  opacity: 0.3;
+}
+
+/* Timeline Entry */
+.timeline-entry {
+  position: relative;
+  margin-bottom: var(--space-md);
+  text-decoration: none;
+  display: block;
+}
+
+/* Timeline Dots */
+.timeline-dot {
+  position: absolute;
+  left: -34px;
+  top: 20px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--bg-space);
+  z-index: 2;
+}
+
+.timeline-dot-purple { background: #8B5CF6; }
+.timeline-dot-blue { background: #3B82F6; }
+.timeline-dot-pink { background: #EC4899; }
+.timeline-dot-orange { background: #F59E0B; }
+.timeline-dot-green { background: #10B981; }
+.timeline-dot-cyan { background: #06B6D4; }
+
+/* Timeline Cards - Ultra Compact & Colorful */
+.timeline-card {
+  padding: 12px;
+  border-radius: var(--radius-md);
+  transition: all var(--timing-medium) ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.timeline-card-purple {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(139, 92, 246, 0.05));
+  border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+.timeline-card-blue {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(59, 130, 246, 0.05));
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.timeline-card-pink {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.1), rgba(236, 72, 153, 0.05));
+  border: 1px solid rgba(236, 72, 153, 0.3);
+}
+
+.timeline-card-orange {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.05));
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.timeline-card-green {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.05));
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.timeline-card-cyan {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(6, 182, 212, 0.05));
+  border: 1px solid rgba(6, 182, 212, 0.3);
+}
+
+.timeline-card:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Timeline Header - Date + Badge on same line */
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.timeline-date {
+  font-size: var(--text-small);
+  font-weight: var(--font-semibold);
+  color: var(--text-light);
+}
+
+.timeline-ago {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-left: 6px;
+  font-weight: var(--font-regular);
+  opacity: 0.7;
+}
+
+.timeline-badge {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: var(--radius-full);
+  font-weight: var(--font-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.timeline-badge-solo {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.3), rgba(245, 158, 11, 0.1));
+  color: #FBB40F;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.timeline-badge-group {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(139, 92, 246, 0.1));
+  color: #A78BFA;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+/* Timeline Content - Galaxies + Stats on same line */
+.timeline-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.timeline-galaxies {
+  display: flex;
+  gap: 2px;
+  flex: 1;
+}
+
+.timeline-galaxy {
+  font-size: 18px;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.2));
+  transition: transform var(--timing-small) ease;
+}
+
+.timeline-galaxy:hover {
+  transform: scale(1.2) rotate(10deg);
+}
+
+.timeline-galaxy-more {
+  font-size: 11px;
+  color: var(--text-dim);
+  padding: 0 4px;
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.7;
+}
+
+.timeline-thought-count {
+  font-size: 12px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  opacity: 0.8;
+}
+
+/* Timeline Preview - Optional quote */
+.timeline-preview {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 12px;
+  color: var(--text-dim);
+  font-style: italic;
+  line-height: 1.4;
+  opacity: 0.7;
+  position: relative;
+}
+
+.timeline-preview::before {
+  content: '"';
+  position: absolute;
+  top: 4px;
+  left: -8px;
+  font-size: 20px;
+  opacity: 0.3;
+}
+
+/* Floating Action Button */
+.floating-cta {
+  position: fixed;
+  bottom: var(--space-lg);
+  right: var(--space-lg);
+  z-index: 100;
+}
+
+.floating-button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  color: white;
+  border-radius: var(--radius-full);
+  font-weight: var(--font-semibold);
+  box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+  transition: all var(--timing-medium) ease;
+  text-decoration: none;
+}
+
+.floating-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(102, 126, 234, 0.6);
+}
+
+.floating-icon {
+  font-size: 20px;
+}
+
+/* Empty State Animations */
+.empty-state-cosmic {
+  text-align: center;
+  padding: var(--space-xl) 0;
+  position: relative;
+}
+
+.cosmic-animation {
+  position: relative;
+  height: 120px;
+  margin-bottom: var(--space-lg);
+}
+
+.cosmic-animation .star,
+.cosmic-animation .planet {
+  position: absolute;
+  font-size: 32px;
+  animation: sparkle 3s ease-in-out infinite;
+}
+
+.star-1 {
+  top: 20px;
+  left: calc(50% - 60px);
+  animation-delay: 0s;
+}
+
+.star-2 {
+  top: 0;
+  left: calc(50% + 40px);
+  animation-delay: 0.5s;
+}
+
+.star-3 {
+  top: 40px;
+  left: calc(50% + 20px);
+  animation-delay: 1s;
+}
+
+.planet {
+  top: 30px;
+  left: calc(50% - 16px);
+  font-size: 48px;
+  animation: none;
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.empty-title {
+  background: linear-gradient(135deg, #667EEA 0%, #EC4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--space-sm);
+}
+
+.empty-subtitle {
+  color: var(--text-dim);
+  margin-bottom: var(--space-lg);
+}
+
+.cosmic-btn {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(102, 126, 234, 0.6);
+  }
+}
+
+/* Fade in with delay */
+.fade-in-delayed {
+  opacity: 0;
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

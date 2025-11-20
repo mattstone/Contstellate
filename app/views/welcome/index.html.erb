@@ -1,4 +1,20 @@
-<div class="screen">
+<div class="screen space-scene" data-controller="space-interactive">
+  <!-- Animated Space Elements -->
+  <div class="space-elements" data-space-interactive-target="spaceElements">
+    <!-- Flying Rocket -->
+    <div class="rocket">🚀</div>
+
+    <!-- Floating Astronaut -->
+    <div class="astronaut">👨‍🚀</div>
+
+    <!-- Planets/Celestial Bodies -->
+    <div class="planet planet-1">🪐</div>
+    <div class="planet planet-2">🌙</div>
+
+    <!-- Shooting Star -->
+    <div class="shooting-star">⭐</div>
+  </div>
+
   <div class="screen-content screen-center">
     <div class="container fade-in">
       <div class="max-w-md text-center stack-lg">
@@ -7,7 +23,7 @@
         <div class="stack-sm">
           <h1 class="hero-title">Constellate</h1>
           <p class="text-h2 text-dim font-regular">
-            We are all one in a million
+            <%= ["Deep thoughts, zero awkwardness", "Get philosophical, stay cozy", "Big questions, good vibes", "Conversations, questions. Adulting is not that hard.", "Wisdom without the beard"].sample %>
           </p>
         </div>
 
@@ -15,7 +31,7 @@
 
         <!-- Primary CTA -->
         <div class="stack-sm">
-          <%= link_to "Explore your inner universe", select_mode_path, class: "btn btn-primary btn-large btn-block" %>
+          <%= link_to "Explore your universe 🚀", select_mode_path, class: "btn btn-primary btn-large btn-block" %>
         </div>
 
         <div class="spacer-md"></div>

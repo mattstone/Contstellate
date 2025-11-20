@@ -1,4 +1,4 @@
-<div class="screen">
+<div class="screen" data-controller="confetti">
   <div class="screen-content screen-center">
     <div class="container text-center">
 
@@ -17,11 +17,11 @@
 
         <!-- Completion Message -->
         <div class="stack-lg max-w-md mx-auto">
-          <h1 class="text-h1">Your constellation<br>of insights</h1>
+          <h1 class="text-h1"><%= ["Mission accomplished!", "You did it!", "Stellar work!", "Brain gains unlocked!", "Cosmic achievement!"].sample %></h1>
 
           <div class="text-body text-dim">
             <p>You explored <%= @visited_galaxies.count %> <%= "galaxy".pluralize(@visited_galaxies.count) %></p>
-            <p>and reflected on <%= @reflections_with_content %> meaningful <%= "question".pluralize(@reflections_with_content) %></p>
+            <p>and pondered <%= @reflections_with_content %> big <%= "question".pluralize(@reflections_with_content) %></p>
           </div>
 
           <div class="spacer-md"></div>
@@ -29,19 +29,19 @@
           <!-- Actions -->
           <div class="stack-sm">
             <% if @session.solo? && @reflections_with_content > 0 %>
-              <%= link_to "View Your Reflections", reflection_path(@session), class: "btn btn-primary btn-large btn-block" %>
+              <%= link_to "Read My Brilliant Thoughts 📜", reflection_path(@session), class: "btn btn-primary btn-large btn-block" %>
             <% end %>
 
-            <%= link_to "Continue Exploring", galaxies_path, class: "btn btn-secondary btn-block" %>
+            <%= link_to "Another Round! 🔄", galaxies_path, class: "btn btn-secondary btn-block" %>
 
-            <%= link_to "Done for Now", root_path, class: "btn btn-secondary btn-block" %>
+            <%= link_to "Back to Earth 🌍", root_path, class: "btn btn-secondary btn-block" %>
           </div>
 
           <div class="spacer-sm"></div>
 
-          <!-- Gentle Affirmation -->
+          <!-- Fun Affirmation -->
           <div class="text-small text-dim mt-md">
-            ✨ Thank you for taking time to reflect
+            <%= ["✨ Your future self thanks you", "🧠 +10 wisdom points", "🌟 Self-awareness level: Expert", "💫 You're basically a philosopher now", "🚀 Brain successfully expanded"].sample %>
           </div>
         </div>
       </div>

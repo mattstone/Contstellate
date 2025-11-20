@@ -3,19 +3,19 @@
     <div class="container">
 
       <!-- Header -->
-      <div class="flex justify-between items-center mt-md mb-md">
-        <%= link_to "←", select_mode_path, class: "btn btn-icon btn-secondary" %>
-        <%= button_to "Random Mode ⚡", random_galaxy_path, class: "btn btn-secondary btn-small" %>
-      </div>
-
-      <!-- View Reflections Link -->
-      <% if Session.completed.any? %>
-        <div class="text-center mb-md">
-          <%= link_to reflections_path, class: "btn btn-secondary btn-small" do %>
-            📝 View your reflections
+      <div class="mt-md mb-md">
+        <div class="flex justify-between items-center mb-sm">
+          <%= link_to "←", select_mode_path, class: "btn btn-icon btn-secondary" %>
+        </div>
+        <div class="flex justify-center gap-sm">
+          <%= button_to "Random Mode ⚡", random_galaxy_path, class: "btn btn-secondary btn-small" %>
+          <% if Session.completed.any? %>
+            <%= link_to reflections_path, class: "btn btn-secondary btn-small" do %>
+              📝 View your reflections
+            <% end %>
           <% end %>
         </div>
-      <% end %>
+      </div>
 
       <div class="text-center mb-lg">
         <h1 class="text-h1 mb-xs">Choose your galaxy</h1>
@@ -27,7 +27,7 @@
       <div class="max-w-md">
         <div class="stack-md">
           <% @galaxies.each do |galaxy| %>
-            <%= form_with url: choose_galaxy_path, method: :post, data: { turbo: false }, class: "w-full" do |f| %>
+            <%= form_with url: choose_galaxy_path, method: :post, class: "w-full" do |f| %>
               <%= f.hidden_field :galaxy_id, value: galaxy.id %>
               <button
                 type="submit"
@@ -51,7 +51,7 @@
       <!--
       <div class="grid grid-responsive-2 gap-md">
         <% @galaxies.each do |galaxy| %>
-          <%= form_with url: choose_galaxy_path, method: :post, data: { turbo: false } do |f| %>
+          <%= form_with url: choose_galaxy_path, method: :post do |f| %>
             <%= f.hidden_field :galaxy_id, value: galaxy.id %>
             <button
               type="submit"

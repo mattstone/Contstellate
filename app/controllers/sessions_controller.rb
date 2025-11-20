@@ -21,16 +21,42 @@ class SessionsController < ApplicationController
   end
 
   def next_question
-    # Get next question
-    @current_question = get_next_question
+    if @session.group?
+      current_player = session[:current_player] || 1
+
+      # Check if we're cycling back to player 1 (all players have answered)
+      if current_player >= @session.player_count
+        # All players have answered this question
+        # Create a reflection to mark it as answered
+        if session[:current_question_id].present?
+          @session.reflections.create!(
+            question_id: session[:current_question_id],
+            reflection_type: "skip"  # Group discussions don't capture individual content
+          )
+
+          # Mark question as used
+          Question.find(session[:current_question_id]).mark_as_used!
+
+          # Add galaxy if needed
+          question = Question.find(session[:current_question_id])
+          @session.add_galaxy(question.galaxy) unless @session.galaxies.include?(question.galaxy)
+        end
+
+        # Reset to player 1 and get new question
+        session[:current_player] = 1
+        session[:current_question_id] = nil
+        @current_question = get_next_question
+      else
+        # Still have players to go through for current question
+        session[:current_player] = current_player + 1
+        @current_question = get_current_question
+      end
+    else
+      # Solo mode - just get next question
+      @current_question = get_next_question
+    end
 
     if @current_question
-      # Update current player for group mode
-      if @session.group?
-        current_player = session[:current_player] || 1
-        session[:current_player] = current_player < @session.player_count ? current_player + 1 : 1
-      end
-
       session[:current_question_id] = @current_question.id
       redirect_to prompt_session_path(@session)
     else
@@ -159,8 +185,8 @@ class SessionsController < ApplicationController
       rotation_service = QuestionRotationService.new(session: @session)
       question = rotation_service.next_question
 
-      # Add the question's galaxy to visited galaxies
-      @session.add_galaxy(question.galaxy) if question
+      # Add the question's galaxy to visited galaxies (only if question exists)
+      @session.add_galaxy(question.galaxy) if question.present?
     elsif selected_galaxy_id.present?
       # Specific galaxy mode
       galaxy = Galaxy.find(selected_galaxy_id)

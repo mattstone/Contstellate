@@ -47,5 +47,8 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body><%= yield %></body>
+  <body>
+    <%= render "shared/starfield" %>
+    <%= yield %>
+  </body>
 </html>

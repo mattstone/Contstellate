@@ -27,28 +27,26 @@
 
         <!-- Solo Mode: Note Taking + Voice Recording -->
         <% if @mode == "solo" %>
-          <%= form_with url: save_reflection_session_path(@session), method: :post, data: { turbo: false } do |f| %>
+          <%= form_with url: save_reflection_session_path(@session), method: :post do |f| %>
             <%= f.hidden_field :question_id, value: @current_question.id %>
 
             <!-- Note Input -->
             <div class="form-group">
-              <label class="form-label">Your Reflection (optional)</label>
               <%= f.text_area :note,
                   class: "form-textarea",
-                  placeholder: "Take a moment to reflect...",
+                  placeholder: ["Let your thoughts float...", "Brain dump zone...", "What's bubbling up?", "Speak your truth...", "No wrong answers here..."].sample,
                   rows: 5 %>
             </div>
 
             <!-- Voice Recording -->
             <div class="form-group" data-controller="voice-recorder">
-              <label class="form-label">Or Record Your Thoughts</label>
               <button
                 type="button"
                 class="btn btn-secondary btn-block"
                 data-action="click->voice-recorder#toggleRecording"
                 data-voice-recorder-target="recordButton"
               >
-                🎙️ Record Voice Note
+                🎙️ Talk it out
               </button>
               <%= f.hidden_field :voice_recording_url, data: { voice_recorder_target: "urlField" } %>
 
@@ -60,8 +58,8 @@
 
             <!-- Actions -->
             <div class="flex gap-sm mt-lg">
-              <%= button_to "Skip", skip_question_session_path(@session, question_id: @current_question.id), method: :post, class: "btn btn-secondary flex-1" %>
-              <%= f.submit "Next ✨", class: "btn btn-primary flex-1" %>
+              <%= button_to "Not feeling it", skip_question_session_path(@session, question_id: @current_question.id), method: :post, class: "btn btn-secondary flex-1" %>
+              <%= f.submit "Onwards! ✨", class: "btn btn-primary flex-1" %>
             </div>
           <% end %>
 
@@ -69,19 +67,19 @@
         <% else %>
           <div class="text-center stack-md">
             <div class="card p-lg">
-              <div class="text-small text-dim mb-md">Instructions:</div>
+              <div class="text-small text-dim mb-md">How to play:</div>
               <div class="stack-sm text-body">
-                <p>📖 Take a moment to reflect</p>
-                <p>💬 Share with the group</p>
-                <p>➡️ Then pass the device</p>
+                <p>🤔 Ponder for a moment</p>
+                <p>💬 Share your wisdom</p>
+                <p>🤝 Pass the torch</p>
               </div>
             </div>
 
-            <%= form_with url: next_question_session_path(@session), method: :post, data: { turbo: false } do |f| %>
-              <%= button_tag "Ready for Next Person", class: "btn btn-primary btn-large btn-block mt-md", type: :submit %>
+            <%= form_with url: next_question_session_path(@session), method: :post do |f| %>
+              <%= button_tag "I've said my piece! 🎤", class: "btn btn-primary btn-large btn-block mt-md", type: :submit %>
             <% end %>
 
-            <%= button_to "End Session", constellation_session_path(@session), method: :get, class: "btn btn-secondary btn-block mt-sm" %>
+            <%= button_to "Mission Complete 🏁", constellation_session_path(@session), method: :get, class: "btn btn-secondary btn-block mt-sm" %>
           </div>
         <% end %>
 

@@ -38,7 +38,7 @@
         </div>
 
         <!-- Stats -->
-        <div class="flex gap-md mt-md pt-md" style="border-top: 1px solid var(--color-border);">
+        <div class="flex gap-md mt-md pt-md border-top">
           <div class="flex-1 text-center">
             <div class="text-h3"><%= @reflections.select(&:has_content?).count %></div>
             <div class="text-tiny text-dim">Reflections</div>
@@ -56,7 +56,7 @@
           <div class="card p-md">
             <!-- Question -->
             <div class="flex items-start gap-sm mb-sm">
-              <div class="text-h3 text-dim" style="min-width: 2rem;"><%= index + 1 %>.</div>
+              <div class="text-h3 text-dim min-w-2rem"><%= index + 1 %>.</div>
               <div>
                 <div class="text-body font-semibold mb-xs">
                   <%= reflection.question.content %>
@@ -68,9 +68,9 @@
             </div>
 
             <!-- Answer -->
-            <div class="mt-md pt-md" style="border-top: 1px solid var(--color-border);">
+            <div class="mt-md pt-md border-top">
               <% if reflection.note.present? %>
-                <div class="text-body" style="white-space: pre-wrap;"><%= reflection.note %></div>
+                <div class="text-body whitespace-pre-wrap"><%= reflection.note %></div>
               <% end %>
 
               <% if reflection.voice_recording_url.present? %>
